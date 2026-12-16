@@ -1,6 +1,8 @@
 import logging
+from pathlib import Path
 
 from django.contrib import messages
+from django.http import FileResponse
 from django.shortcuts import redirect, render
 from django.utils.translation import gettext as _
 from django_ratelimit.decorators import ratelimit
@@ -14,11 +16,28 @@ from .models import (
     Profile,
     Project,
     Recognition,
+    SiteSettings,
     Skill,
     Testimonial,
 )
 
 logger = logging.getLogger(__name__)
+
+
+def public_resume(request):
+    """Use the current public PDF until a replacement is uploaded in admin."""
+    filename = "Amir_Ghadimi_Resume.pdf"
+    site = SiteSettings.objects.only("resume_file").first()
+    upload = site.resume_file if site else None
+    if not upload:
+        profile = Profile.objects.only("resume").first()
+        upload = profile.resume if profile else None
+    # The original media file lists the old graduation year. Leave it on
+    # disk and serve the bundled revision at both public URLs.
+    if upload and upload.name != f"resume/{filename}":
+        return redirect(upload.url)
+    pdf = Path(__file__).resolve().parent / "documents" / filename
+    return FileResponse(pdf.open("rb"), as_attachment=True, filename=filename)
 
 
 @ratelimit(key="ip", rate="5/h", method="POST", block=False)

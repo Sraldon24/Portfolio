@@ -125,7 +125,7 @@ class SiteSettings(SingletonModel, TranslatableModel):
     translations = TranslatedFields(
         availability_text=models.CharField(
             max_length=120,
-            default="Available for Summer 2026 internships",
+            default="Available for Summer 2027 internships",
             help_text="Shown in the hero status badge and contact section.",
         ),
         hero_tagline=models.CharField(
@@ -160,7 +160,7 @@ class SiteSettings(SingletonModel, TranslatableModel):
         obj, _created = cls.objects.get_or_create(pk=1)
         if not obj.has_translation("en"):
             obj.set_current_language("en")
-            obj.availability_text = "Available for Summer 2026 internships"
+            obj.availability_text = "Available for Summer 2027 internships"
             obj.save()
         return obj
 

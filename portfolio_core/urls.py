@@ -5,7 +5,12 @@ from django.contrib import admin
 from django.urls import include, path, re_path
 from django.views.static import serve
 
+from main.views import public_resume
+
 urlpatterns = [
+    path("resume.pdf", public_resume, name="public_resume"),
+    # Keep the original public link valid for existing bookmarks and applications.
+    path("media/resume/Amir_Ghadimi_Resume.pdf", public_resume),
     path("accounts/", include("django.contrib.auth.urls")),
     path("i18n/", include("django.conf.urls.i18n")),
 ]

@@ -142,7 +142,7 @@ class Command(BaseCommand):
                     "d'évaluation par revue de contradictions."
                 ),
                 "start_date": "2026-03",
-                "end_date": "",
+                "end_date": "2026-05",
                 "created_date": date(2026, 3, 1),
                 "code_link": "",
                 "demo_link": "https://verifia.ca",
@@ -266,10 +266,10 @@ class Command(BaseCommand):
                 "company": "Polytechnique Montréal — SWAT Lab",
                 "role_type": "RESEARCH",
                 "start_date": date(2026, 3, 1),
-                "end_date": None,
-                "is_current": True,
+                "end_date": date(2026, 5, 31),
+                "is_current": False,
                 "desc_en": (
-                    "Contributing to VerifIA, an open-source Python framework "
+                    "Contributed to VerifIA, an open-source Python framework "
                     "for domain-aware ML model verification. Built a Tavily "
                     "web-search RAG step grounding LLM outputs in retrieved "
                     "knowledge, designed 16 edit-policy guardrails for the "
@@ -364,7 +364,7 @@ class Command(BaseCommand):
         if created:
             concordia = Education(start_date=date(2026, 9, 1))
         concordia.start_date = date(2026, 9, 1)
-        concordia.end_date = date(2030, 6, 1)
+        concordia.end_date = date(2029, 6, 1)
         concordia.save()
         _set_translation(
             concordia, "en",
